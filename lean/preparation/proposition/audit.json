@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0! 与 1! 都等于 1，两个下标仍各自拥有可独立选择的扰动值。",
+      "clause": "factorial-base",
+      "conclusion": "检验的是精确阶乘的扰动倒数和。把底序列改为与阶乘渐近的序列会改变问题。",
+      "definitions": "Nat.factorial n 是精确的 n!，在与整数扰动比较时按整数使用。中文题面同样令 a_n=n!。",
+      "dependencies": "定义只依赖 Mathlib 中的自然数阶乘、整数嵌入与整数加法。无需引入外部结论。",
+      "hypotheses": "n! 在全部自然数上为正。扰动后分母所需的条件是在每一项排除零。",
+      "nonvacuity": "常数扰动 b_n=1 使每项分母至少为 2，因此存在满足全部前提的阶乘扰动。",
+      "quantifiers": "阶乘是对每个自然数下标预先给定的底序列。外层全称变量只有扰动序列 b。",
+      "scope_and_credit": "Erdős 和 Graham 在 1980 年专著印刷第 63 页分别提出2 的幂与阶乘两问。这里固定阶乘。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可以取 b_0=−2 并在所有后续下标取 1。这时首项分母为负而且满足全部前提。",
+      "clause": "all-integer-sequences",
+      "conclusion": "固定命题对每个合法序列断言无理。要否证它，只需找出一个合法序列给出有理和。",
+      "definitions": "函数 ℕ → ℤ 对应从零起的整数序列。两种语言均允许扰动取正或取负，也允许各项变化。",
+      "dependencies": "Lean 直接用自然数到整数的函数表示序列，无需单独的序列类型或额外的单调条件。",
+      "hypotheses": "同一个 b 必须同时满足两侧有界、每项非零、每项扰动后分母非零。",
+      "nonvacuity": "常数正扰动和上述带负首项的扰动均合法，说明该全称式涵盖不同符号的整数扰动。",
+      "quantifiers": "先全称量化一个定义在全部自然数上的序列 b，再对这个序列施加各项条件。每个序列有自己的界。",
+      "scope_and_credit": "第 264 题索引主文和 Kovač、Tao 第 4 版第 2.1.3 节的第 3 型定义都量化有界整数序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C=0 只允许零序列，随后的逐项非零条件排除它。没有为所有合法序列指定同一个常数。",
+      "clause": "uniform-bound",
+      "conclusion": "两侧有界的蕴含前件与书面的有界要求等价，因此全称式检验相同的扰动范围。",
+      "definitions": "整数上界 U 和下界 L 给出绝对值界 C=max(|U|,|L|)。反过来，绝对值界给出两侧的界，必要时将实数 C 向上取整。",
+      "dependencies": "BddAbove 和 BddBelow 作用于 Set.range b，使用整数的序关系。尾部收敛估计也使用这同一个绝对值界。",
+      "hypotheses": "双语假设都要求一个 C 约束整个序列。专著中的严格界与这里的非严格界可通过增大 C 互换。",
+      "nonvacuity": "b_n=1 对所有 n 有界于 1。任意正整数常数扰动也满足界和非零条件。",
+      "quantifiers": "对已选定的 b 存在一个统一上界和一个统一下界。两者分别约束其值域中的所有项。",
+      "scope_and_credit": "1980 年专著第 63 页与 1988 年第 105 页均以统一常数书写有界加法扰动。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 与 n=1 各自排除 −1 和 0。有限个合法的负分母仍然受命题覆盖。",
+      "clause": "pointwise-nonzero",
+      "conclusion": "无理性断言只在两个排除条件均满足时适用，实数除法对零的总定义不会纳入多余的序列。",
+      "definitions": "第一个值域由整数分母 n!+b_n 组成，第二个值域由扰动值 b_n 组成。",
+      "dependencies": "从零不在整数值域得到逐项不等式。整数嵌入实数保持非零，故实数分母也逐项非零。",
+      "hypotheses": "b_n=0 会触发扰动排除。b_n=−n! 会触发分母排除。英文假设同时明写这两个条件。",
+      "nonvacuity": "取 b_n=1，两个值域只含正整数，所以两个不含零的条件可以同时成立。",
+      "quantifiers": "零不属于每个相关函数的值域等价于该函数在每一个自然数处都非零。条件包括所有有限首项。",
+      "scope_and_credit": "Erdős Problems 第 264 题主文明确给出逐项非零规则。Kovač 和 Tao 第 4 版脚注 3 指出两种早期表述都未明定 b_n 非零。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对 n≥1 有 n!≥2^(n−1)，从而倒数阶乘可用几何级数控制。有限首项可正可负。",
+      "clause": "real-reciprocal-series",
+      "conclusion": "尾项的绝对值至多为 2/n!，和绝对收敛，因此 Lean 的 tsum 对应通常的实数级数和。",
+      "definitions": "分子是实数 1。实数中的分母是整数 n!+b_n 的像，两种语言的展示公式都将整个加法放入分母。",
+      "dependencies": "使用 Mathlib 的实数除法与自然数指标的无限和。收敛由题面已有前提推出，无需另列 Summable。",
+      "hypotheses": "逐项的非零条件使所有倒数有定义。统一绝对值界保证足够靠后的分母至少为 n!/2。",
+      "nonvacuity": "常数扰动 b_n=1 给出由倒数阶乘控制的正项级数。一般合法扰动也由同一尾部论证保证可求和。",
+      "quantifiers": "先选定一个满足前提的 b，再对全部自然数 n 取其对应的实数倒数和。求和下标绑定在和式内。",
+      "scope_and_credit": "实数倒数和实现了 1980 年专著末段和第 264 题索引的加法扰动公式。KaTeX 已逐式核对中英文的分式与下标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0! 和 1! 都等于 1 并不妨碍有限首项的比较。双语题面均从 n=0 起，中文假设也说明可补零项。",
+      "clause": "index-and-finite-prefix",
+      "conclusion": "增减有理数 1/2 保持有理性与无理性。对任意已有的合法零项，增减其整数分母的倒数也具有相同性质。",
+      "definitions": "Lean 的 ℕ 从零开始。对从一起的公式保留同一 n! 和 b_n，仅增减下标零的一个倒数项。",
+      "dependencies": "采用前述绝对收敛和实数中有理数对加减封闭两个事实。没有改变正下标处的底序列。",
+      "hypotheses": "补项可选 b_0=1，绝对值界扩大到原界与 1 的较大值。0!+1=2，补项与补后分母均非零。",
+      "nonvacuity": "补项方法对每个合法尾序列适用，且 b_n=1 本身提供了一个合法尾序列和一个合法补全。",
+      "quantifiers": "去掉零项会把任意合法全序列限制为一个从一下标开始的合法尾序列。每个这样的尾序列都能补全。",
+      "scope_and_credit": "Erdős 1988 年印刷第 105 页的公式从 n=1 起。冻结稿用自然数指标，以有限有理首项保持原问的真假。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个合法扰动的无理性只能解决该实例。已有的2 的幂有理和反例使用另一底序列。",
+      "clause": "irrationality-and-disproof",
+      "conclusion": "证明 wishpool_target_prop 回答是，证明 ¬ wishpool_target_prop 回答否。冻结文件是正向待定的命题定义。",
+      "definitions": "Irrational 判定该实数不在有理数到实数的嵌入值域中。反例可以用一个有理数及其等于级数和的证据给出。",
+      "dependencies": "对源文件作声明与数学的对照。站内结论由题仓相应方向的正式 CI、同一运行及尝试的产物和落地回执确定。",
+      "hypotheses": "无理论证要覆盖两侧有界且两个值域均避零的 b。反例也需要验证同样四个前件。",
+      "nonvacuity": "合法扰动如 b_n=1 确实存在，并给出收敛实数和。命题的真假关乎这个非空类中所有和的性质。",
+      "quantifiers": "命题对全部符合约束的 b 给出无理结论。经典逻辑下，否定等价于存在符合全部约束且其和为有理数的 b。",
+      "scope_and_credit": "固定 Formal Conjectures 的 Erdos264.erdos_264.parts.ii 声明同一开放子问。Kovač 和 Tao 的渐近存在结果留作背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f4a061c8f30716e77155c5650bfd21da76a194a54d3dd3215ac644842bdd233",
+  "repository": "lean4human/L4H-20261214-000528-221D-BoundedlyPerturbedFactorialReciprocalSumsAreIrrational",
+  "reviewer_operation": "site-review-VFUcAiVUTs3WRLrOergvbC7DyjXQRm4CgV1I-L4k8nw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "从清单键 1113-008 追到 Erdős Problems 第 264 题固定页面，页面 SHA-256 为 f5b9cb34a741ef3f99e025c290743617b8c679fa5cd49d0ffd4ec1967099bdbd。主文将 2^n 与 n! 分别作为候选底序列，并明确要求每个整数扰动及其对应分母非零。1980 年专著 PDF 第 59 页即印刷 63 页，末段用有界加法扰动并将两者列为未决。1988 年出版的单作者复述 DOI 为 10.1017/cbo9780511897184.009，PDF 第 4 页即印刷 105 页，仍列出阶乘子问。两处都未明写扰动非零，arXiv:2406.17593v4 第 2.1.3 节脚注 3 也确认这一点。按明确采用的现代范围，冻结稿完整保留阶乘子问，早期措辞中允许零扰动的口径未据以扩张本次准入。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=59 · https://users.renyi.hu/~p_erdos/1988-22.pdf#page=4 · https://www.erdosproblems.com/264#content\n\n管理详情为 revision 3。原稿和目标逐字匹配固定 Git blob 回读。目标 SHA-256 为 d82920b7ace6e882345b953aa61e886e5f63405eb7647afa465012213cc0be5a。相同修订的五条管理引文定位与角色相符。专著的作者及 sourceYear 1980 有原件支持，研究主题为数论，form 与 targetRegistration.kind 均为 open-question。Kovač 和 Tao 的引文准确落在 2025 年 7 月 14 日提交的 arXiv 第 4 版定理 2.7 后的阶乘段落。Kovač 在讨论帖 2271 末句说他相信阶乘子问仍开放，支持截至 2025-12-18 的具名状态记录。 https://arxiv.org/html/2406.17593v4#S2.SS1.SSS3.p12 · https://www.erdosproblems.com/forum/thread/264#post-2271\n\nKovač 和 Tao 第 4 版定理 2.5 与推论 2.6 解决2 的幂的否证。阶乘相邻比为 n+1，且对 n≥1，(n!)² 乘以后续倒数平方和至多为 1/((n+1)²−1)，趋向零。阶乘由此落在这两个否证结果的前提之外。定理 2.7 只保证存在与阶乘渐近的第 3 型无理性序列。命题 6.1 给出的邻近误差界可随 n 增大，仍未固定底序列正是 n!。定理 2.4 处理渐近相对扰动的第 2 型定义。1980 年专著同页的阶乘反例对应乘法扰动。论文提及的从 n=2 起取 b_n=−1 的和是第 68 题，可为本题取 b_0=b_1=1 并补上有理首段。这个特例若有理可否证全称式，若无理只决出一个实例。 https://arxiv.org/html/2406.17593v4#S2.Thmtheorem5 · https://arxiv.org/html/2406.17593v4#S6.Thmtheorem1 · https://www.erdosproblems.com/68#content\n\nFormal Conjectures 的固定 Apache-2.0 源文件（提交 9bc65daced6ad17f08f3fada894af359ce75c38b，Git blob d703a7bb99e62aa41b1240da6a001f38e84ef3c8）第 64 行仅以 by sorry 登记 Erdos264.erdos_264.parts.ii，并标为 research open。同文件的正向渐近存在变体属于另一命题。Palomar PALOMAR-2026-12-04-000002 第 1 版所载 Apache-2.0 提交 6ae55c74e39741652d5c8a33a0b3fd84185253c7 对第 264 题的证明清单只有 erdos_264.parts.i 和 erdos_264.variants.ko_tao_neg，覆盖2 的幂及一般否证判据。固定材料未确认阶乘目标的证明或反例，故本题的相关外部成果引文保留背景角色。本站 proved 或 disproved 由同一冻结目标的题仓证明 PR、对应提交的必需 CI、同次运行与尝试的必需产物及落地回执确定。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/264.lean#L60-L64 · https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002&version=1",
+  "source_digest": "bed27f9f8498b136db96a5f52b2135e3e5a040ec00d42cbcab51f2212808d45c",
+  "target_id": "proposition"
+}
