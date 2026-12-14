@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d82920b7ace6e882345b953aa61e886e5f63405eb7647afa465012213cc0be5a",
-      "source": {
-        "revision": "f84cc85f6378537a438eb9b5eb2e57e4677d5539",
-        "path": "README.md",
-        "sha256": "bed27f9f8498b136db96a5f52b2135e3e5a040ec00d42cbcab51f2212808d45c",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "1980 monograph, printed p. 63, bounded additive perturbation question. Erdős Problems 264, main text, specifies that every perturbation is nonzero.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Vjekoslav Kovač and Terence Tao constructed irrationality sequences asymptotic to the factorial sequence. The Formal Conjectures project recorded the exact factorial question."
-      },
       "reading": {
         "en": {
           "statement": "Set $a_n=n!$. For every bounded integer sequence $(b_n)$ satisfying the assumptions, is the following sum irrational? $$\\sum_{n=0}^{\\infty}\\frac{1}{a_n+b_n}$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于阶乘有界扰动倒数和的无理性问题",
           "value": "证明该命题即可确认阶乘的每一种合法扰动都给出无理和。否证该命题即可确定存在使倒数和为有理数的合法扰动。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "下标为 0 和 1 时的阶乘都为 1。选 b_0=1 延伸任意合法的正下标尾序列，添加的零项为 1/2。删除任何合法的有限首段也只改变有理数。",
+        "correspondence": {
+          "conclusion": "正命题断言每个合法 b 都给出无理和。否定意味着存在合法 b 和一个有理数，且该有理数等于级数和。",
+          "correspondence": "英文和中文均定义同一底序列与扰动域，具有同一界、两项非零前提和实数结论。两种语言各有 3 处题面公式与 10 处假设公式，实际管理字段与冻结稿逐字一致。KaTeX 0.19.1 均以严格模式渲染，展示式显示从 n=0 到无穷的整个分母倒数。Lean 与固定上游的 IsIrrationalitySequence Nat.factorial 展开式相符。",
+          "definitions": "a_n 固定为 n!。b 为自然数到整数的序列。分母由整数阶乘加整数扰动给出，取其在实数中的倒数。BddAbove 与 BddBelow 在 b 的值域上合起来等价于一个全局绝对值界。",
+          "hypotheses": "对每个所选 b 有一个统一界，并对所有 n 要求 b_n≠0 且 n!+b_n≠0。分母可以在有限多项为负。对于足够大的 n，给定界 C 后有 n!≥2C，故绝对值不超过 2/n! 的倒数尾部可求和。",
+          "reviewer": "site-review-VFUcAiVUTs3WRLrOergvbC7DyjXQRm4CgV1I-L4k8nw",
+          "scope": "仅准入第 264 题的阶乘子问。1980 年末段的2 的幂及多项式增长问题各有自己的范围。数学分类为数论，原文形式与登记种类均为开放问题。引文分别记录专著、1988 年复述、现代第 264 题定义、arXiv 第 4 版的相关结果及 2025 年 12 月 18 日的开放状态陈述。固定材料中未确认本目标的完整外部解答。",
+          "source_statement": "Paul Erdős 与 Ronald L. Graham 1980 年专著印刷第 63 页末段写道 “although we do not know about” 并列出 2^n 和 n!。Erdős 1988 年印刷第 105 页以 “Another possibility” 开头的段落重问两者。两处较早原文均未明写扰动逐项非零，冻结目标精确采用 Erdős Problems 第 264 题索引主文的阶乘分支。"
+        },
+        "dependencies": "目标直接导入 Mathlib。比对源为 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 FormalConjectures/ErdosProblems/264.lean。审核证据覆盖来源与目标对应，题仓准入及解答验收使用固定提交的正式 CI 与相应回执。",
+        "domains": "下标为 ℕ，扰动值为 ℤ，倒数与无理性在 ℝ 中。原问固定的是 n!，允许任意整数扰动的符号分布，只要求全局有界且两类逐项非零。",
+        "evidence": {
+          "audit_sha256": "4f476d67e4a71eb6d36be2a2294a43774c74eb4dab826346a3bf35825a08e263",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f4a061c8f30716e77155c5650bfd21da76a194a54d3dd3215ac644842bdd233"
+        },
+        "nonvacuity": "b_n=1 满足全部前提。对任意合法 b，足够大处 |1/(n!+b_n)|≤2/n!，故所有该类级数均绝对收敛。",
+        "preparer": "site-publication-f84cc85f6378537a438eb9b5eb2e57e4677d5539",
+        "reviewer": "site-review-VFUcAiVUTs3WRLrOergvbC7DyjXQRm4CgV1I-L4k8nw",
+        "source_sha256": "bed27f9f8498b136db96a5f52b2135e3e5a040ec00d42cbcab51f2212808d45c",
+        "target_digest": "d82920b7ace6e882345b953aa61e886e5f63405eb7647afa465012213cc0be5a"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, printed p. 63, bounded additive perturbation question. Erdős Problems 264, main text, specifies that every perturbation is nonzero.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Vjekoslav Kovač and Terence Tao constructed irrationality sequences asymptotic to the factorial sequence. The Formal Conjectures project recorded the exact factorial question.",
+        "revision": "f84cc85f6378537a438eb9b5eb2e57e4677d5539",
+        "sha256": "bed27f9f8498b136db96a5f52b2135e3e5a040ec00d42cbcab51f2212808d45c"
+      },
+      "state": "ready",
+      "target_digest": "d82920b7ace6e882345b953aa61e886e5f63405eb7647afa465012213cc0be5a"
     }
   }
 }
