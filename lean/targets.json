@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-000528-221D-BoundedlyPerturbedFactorialReciprocalSumsAreIrrational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d82920b7ace6e882345b953aa61e886e5f63405eb7647afa465012213cc0be5a",
+      "source": {
+        "revision": "4022af068f011e9189e739ab10ce7ac902e78b33",
+        "path": "README.md",
+        "sha256": "4fbf28d26d9eac4f6304dd37c6b9718fac6deaae42d06fa90a3c70adffd0d5bd",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, printed p. 63, bounded additive perturbation question. Erdős Problems 264, main text, specifies that every perturbation is nonzero.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Vjekoslav Kovač and Terence Tao constructed irrationality sequences asymptotic to the factorial sequence. The Formal Conjectures project recorded the exact factorial question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Set $a_n=n!$. For every bounded integer sequence $(b_n)$ satisfying the assumptions, is the following sum irrational? $$\\sum_{n=0}^{\\infty}\\frac{1}{a_n+b_n}$$",
+          "title": "Erdős and Graham’s irrationality question for bounded perturbations of factorials",
+          "value": "A proof establishes irrationality for every admissible perturbation of the exact factorial sequence. A disproof establishes the existence of an admissible perturbation with a rational sum."
+        },
+        "zh": {
+          "statement": "令 $a_n=n!$。对每个满足下述条件的有界整数序列 $(b_n)$，下列级数的和都是无理数吗？$$\\sum_{n=0}^{\\infty}\\frac{1}{a_n+b_n}$$",
+          "title": "埃尔德什与格雷厄姆关于阶乘有界扰动倒数和的无理性问题",
+          "value": "证明该命题即可确认阶乘的每一种合法扰动都给出无理和。否证该命题即可确定存在使倒数和为有理数的合法扰动。"
+        }
+      }
+    }
+  }
 }
